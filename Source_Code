@@ -1,1 +1,493 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>কৃষি বন্ধু</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4faee;--card:#fff;--tx:#1d2b1a;--mu:#5a6b55;--pr:#2e7d32;--pr2:#66bb6a;--ac:#f9a825;--bd:#dcebd2;--sh:0 6px 20px rgba(46,125,50,.12);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a0f;--card:#1a2a18;--tx:#e8f3e2;--mu:#9db598;--pr:#7bd47f;--pr2:#388e3c;--ac:#ffca4a;--bd:#2a3f27;--sh:0 6px 20px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a0f;--card:#1a2a18;--tx:#e8f3e2;--mu:#9db598;--pr:#7bd47f;--pr2:#388e3c;--ac:#ffca4a;--bd:#2a3f27;--sh:0 6px 20px rgba(0,0,0,.4);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hind Siliguri','Noto Sans Bengali','Kalpurush',sans-serif;line-height:1.6}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+.logo{font-weight:700;font-size:1.4rem;color:var(--pr);display:flex;align-items:center;gap:6px}
+nav{display:flex;gap:6px;overflow-x:auto;flex:1}
+nav button{border:0;background:transparent;color:var(--tx);font:inherit;padding:7px 14px;border-radius:20px;cursor:pointer;white-space:nowrap;transition:.2s}
+nav button:hover{background:var(--bd)}
+nav button.on{background:var(--pr);color:#fff}
+.tg{border:1px solid var(--bd);background:var(--bg);border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:1rem}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#87ceeb 0%,#d9f1c8 60%,#7cb342 100%);padding:46px 20px 90px;text-align:center;color:#12320f}
+.sun{position:absolute;top:18px;right:12%;width:70px;height:70px;border-radius:50%;background:#ffd54f;box-shadow:0 0 40px 14px rgba(255,213,79,.6);animation:pulse 4s ease-in-out infinite}
+.cl{position:absolute;height:26px;width:90px;background:#fff;border-radius:30px;opacity:.85;animation:drift 30s linear infinite}
+.cl:nth-child(2){top:40px;animation-duration:42s;animation-delay:-12s;transform:scale(.7)}
+.cl:nth-child(3){top:90px;animation-duration:36s;animation-delay:-5s}
+@keyframes drift{from{left:-120px}to{left:110%}}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.hero h1{position:relative;font-size:clamp(2rem,6vw,3.4rem);margin:0 0 6px}
+.hero p{position:relative;font-size:1.15rem;margin:0 auto 18px;max-width:560px}
+.sbox{position:relative;display:flex;max-width:560px;margin:0 auto;background:#fff;border-radius:40px;box-shadow:var(--sh);overflow:hidden}
+.sbox input{flex:1;border:0;padding:14px 20px;font:inherit;outline:0;color:#12320f;background:transparent;min-width:0}
+.sbox button,.btn{border:0;background:var(--pr);color:#fff;font:inherit;padding:12px 22px;cursor:pointer;font-weight:600;border-radius:30px;transition:.2s}
+.sbox button{border-radius:0}
+.btn:hover,.sbox button:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:wait}
+.hills{position:absolute;bottom:-1px;left:0;width:100%;height:50px}
+main{max-width:1000px;margin:0 auto;padding:18px}
+section{display:none;animation:up .4s}
+section.on{display:block}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;box-shadow:var(--sh);transition:.25s}
+.card:hover{transform:translateY(-4px)}
+.card .em{font-size:2.2rem}
+.card h3{margin:4px 0;color:var(--pr)}
+.card p{margin:0;color:var(--mu);font-size:.95rem}
+h2{color:var(--pr);margin:8px 0 12px}
+.tip{background:linear-gradient(90deg,var(--pr),var(--pr2));color:#fff;border-radius:16px;padding:16px 20px;margin:16px 0;font-size:1.05rem;min-height:64px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;padding:6px 14px;border-radius:20px;cursor:pointer}
+.chip:hover{background:var(--pr);color:#fff}
+.row{display:flex;gap:8px;margin:10px 0}
+.row input{flex:1;min-width:0;padding:12px 16px;border:1px solid var(--bd);border-radius:30px;font:inherit;background:var(--card);color:var(--tx)}
+.chat{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word}
+.m.u{align-self:flex-end;background:var(--pr);color:#fff;border-bottom-right-radius:4px}
+.m.b{align-self:flex-start;background:var(--bg);border:1px solid var(--bd);border-bottom-left-radius:4px}
+.out{white-space:pre-wrap;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-top:12px;display:none}
+.drop{border:2px dashed var(--pr2);border-radius:18px;padding:30px;text-align:center;cursor:pointer;background:var(--card)}
+.drop img{max-width:100%;max-height:300px;border-radius:12px;margin-top:10px}
+.note{font-size:.85rem;color:var(--mu);margin-top:8px}
+footer{text-align:center;color:var(--mu);padding:24px;font-size:.9rem}
+.fld{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--pr2);border-radius:12px;padding:12px 16px;margin:10px 0;animation:up .4s}
+.fld b{color:var(--pr);display:block;margin-bottom:2px}
+#cg .card{cursor:pointer;text-align:center}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🌾 কৃষি বন্ধু</div>
+<nav id="nav">
+<button data-t="home" class="on">হোম</button>
+<button data-t="cp">ফসল চাষের পদ্ধতি</button>
+<button data-t="ai">এআই বন্ধু</button>
+<button data-t="wx">আবহাওয়া</button>
+<button data-t="ph">ছবি বিশ্লেষণ</button>
+<button data-t="sr">খোঁজ</button>
+</nav>
+<button class="tg" id="tg" title="থিম পরিবর্তন">🌓</button>
+</header>
+
+<div class="hero">
+<div class="sun"></div><div class="cl"></div><div class="cl"></div><div class="cl"></div>
+<h1>কৃষি বন্ধু</h1>
+<p>আপনার মাঠের সঙ্গী: আবহাওয়া, ফসলের পরামর্শ ও রোগ শনাক্তকরণ এক জায়গায়</p>
+<div class="sbox"><input id="hq" placeholder="ধান, সার, রোগ, পোকা… যা খুশি খুঁজুন"><button id="hb">🔍 খুঁজুন</button></div>
+<svg class="hills" viewBox="0 0 1200 50" preserveAspectRatio="none"><path d="M0 50V25Q150 0 300 22T600 20T900 24T1200 14V50Z" fill="var(--bg)"/></svg>
+</div>
+
+<main>
+<section id="home" class="on">
+<div class="tip" id="tip"></div>
+<h2>আমাদের সেবাসমূহ</h2>
+<div class="grid">
+<div class="card" data-go="ai"><div class="em">🤖</div><h3>এআই বন্ধু</h3><p>কৃষি নিয়ে যেকোনো প্রশ্ন করুন, প্রয়োজনে অনলাইনে খুঁজে উত্তর দেবে।</p></div>
+<div class="card" data-go="wx"><div class="em">⛅</div><h3>আবহাওয়া</h3><p>আপনার জেলার আবহাওয়া ও চাষের পরামর্শ।</p></div>
+<div class="card" data-go="ph"><div class="em">📷</div><h3>ছবি বিশ্লেষণ</h3><p>ফসল বা পোকার ছবি দিন, রোগ ও সমাধান জানুন।</p></div>
+<div class="card" data-go="cp"><div class="em">🌱</div><h3>ফসল চাষের পদ্ধতি</h3><p>ধান, আলু, পেঁয়াজ, টমেটো, তরমুজ চাষের ধাপে ধাপে বিস্তারিত নিয়ম।</p></div>
+<div class="card" data-go="sr"><div class="em">🔎</div><h3>খোঁজ</h3><p>ফসল, সার ও রোগের তথ্য দ্রুত খুঁজুন।</p></div>
+</div>
+<h2 style="margin-top:22px">জনপ্রিয় ফসল</h2>
+<div class="grid" id="crops"></div>
+</section>
+
+<section id="cp">
+<h2>🌱 ফসল চাষের পদ্ধতি</h2>
+<div class="grid" id="cg"></div>
+<div id="cd" style="display:none"></div>
+</section>
+
+<section id="ai">
+<h2>🤖 এআই কৃষি বন্ধু</h2>
+<div class="chips" id="aiq"></div>
+<div class="chat" id="chat"><div class="m b">নমস্কার! আমি কৃষি বন্ধু। চাষাবাদ, সার, রোগ-পোকা, বাজার, যেকোনো প্রশ্ন করুন। 🌱</div></div>
+<div class="row"><input id="ci" placeholder="আপনার প্রশ্ন লিখুন…"><button class="btn" id="cb">পাঠান</button></div>
+<div class="note">আমি যথাসম্ভব সঠিক উত্তর দিই, গুরুত্বপূর্ণ সিদ্ধান্তের আগে স্থানীয় কৃষি কর্মকর্তার সঙ্গে কথা বলুন।</div>
+</section>
+
+<section id="wx">
+<h2>⛅ আবহাওয়া</h2>
+<button class="btn" id="lb" style="margin-bottom:8px">📍 আমার বর্তমান এলাকার আবহাওয়া</button>
+<div class="row"><input id="wi" placeholder="জেলা বা এলাকার নাম (যেমন: রাজশাহী)"><button class="btn" id="wb">দেখুন</button></div>
+<div class="chips" id="wc"></div>
+<div class="out" id="wo"></div>
+<div class="note">আবহাওয়ার তথ্য Open-Meteo Weather API থেকে আসে। মাঠে যাওয়ার আগে সরকারি আবহাওয়া সতর্কবার্তাও দেখে নিন।</div>
+</section>
+
+<section id="ph">
+<h2>📷 ছবি বিশ্লেষণ</h2>
+<label class="drop" for="pf"><div style="font-size:2.4rem">📤</div><div>ছবি আপলোড করতে এখানে ছুঁয়ে দিন</div><img id="pv" alt="" hidden></label>
+<input type="file" id="pf" accept="image/*" hidden>
+<div class="row"><button class="btn" id="pb" disabled>বিশ্লেষণ করুন</button></div>
+<div class="out" id="po"></div>
+<div class="note">ফসলের পাতা, ফল, পোকা, মাটি বা যেকোনো ছবি দিন। এটি কী, কী সমস্যা ও সমাধান কী তা বাংলায় জানাবে।</div>
+</section>
+
+<section id="sr">
+<h2>🔎 খোঁজ</h2>
+<div class="row"><input id="si" placeholder="যা জানতে চান লিখুন…"><button class="btn" id="sb">খুঁজুন</button></div>
+<div class="grid" id="sres"></div>
+<div style="margin-top:14px"><button class="btn" id="sai" style="display:none">🤖 এআই দিয়ে অনলাইনে খুঁজুন</button></div>
+<div class="out" id="so"></div>
+</section>
+</main>
+<footer>🌾 কৃষি বন্ধু · কৃষকের পাশে, প্রতিদিন</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const SYS="তুমি 'কৃষি বন্ধু', বাংলাদেশ ও ভারতের কৃষকদের এআই সহকারী। সবসময় সহজ বাংলায় উত্তর দাও। কৃষি, ফসল, সার, রোগ-পোকা, আবহাওয়া, বাজারদর ও সরকারি প্রকল্প নিয়ে সঠিক ও ব্যবহারিক পরামর্শ দাও। সাম্প্রতিক বা পরিবর্তনশীল তথ্য হলে ওয়েব অনুসন্ধানের সুবিধা থাকলে তা ব্যবহার করো এবং না থাকলে স্পষ্ট বলো যে তথ্য নিশ্চিত নয়। অপ্রয়োজনীয় দীর্ঘ ভূমিকা এড়াও।";
+const KB=[
+["🌾","ধান","আমন, আউশ ও বোরো মৌসুমে চাষ হয়। বীজতলা তৈরি, চারা রোপণ ও আগাছা দমন গুরুত্বপূর্ণ। ব্লাস্ট ও পাতা পোড়া রোগ সাধারণ।"],
+["🥔","আলু","রবি মৌসুমে (নভেম্বর-ডিসেম্বর) রোপণ। নাবী ধ্বসা রোগ থেকে সাবধান, ঠান্ডা কুয়াশায় ছত্রাকনাশক দিন।"],
+["🌽","ভুট্টা","রবি ও খরিফ দুই মৌসুমেই চাষ হয়। পর্যাপ্ত নাইট্রোজেন সার ও সেচ প্রয়োজন, ফল আর্মিওয়ার্ম পোকা লক্ষ রাখুন।"],
+["🍅","টমেটো","চারা রোপণের ২৫-৩০ দিন পর খুঁটি দিন। পাতা কোঁকড়ানো ও ঝলসানো রোগ নিয়ন্ত্রণে রাখুন।"],
+["🥬","সবজি","মাচা, জৈব সার ও নিয়মিত সেচে ফলন বাড়ে। মাটি পরীক্ষা করে সার দিন।"],
+["🧅","পেঁয়াজ","শীতকালীন ফসল। জলাবদ্ধতা এড়ান, পার্পল ব্লচ রোগে ছত্রাকনাশক ব্যবহার করুন।"],
+["🌱","জৈব সার","গোবর, কম্পোস্ট ও ভার্মিকম্পোস্ট মাটির উর্বরতা বাড়ায় ও রাসায়নিক সারের খরচ কমায়।"],
+["🐛","পোকা দমন","আইপিএম পদ্ধতি: ফাঁদ, নিম তেল, পরভোজী পোকা ও প্রয়োজনে অনুমোদিত কীটনাশক।"],
+["💧","সেচ","ড্রিপ ও এডব্লিউডি পদ্ধতিতে পানি সাশ্রয় হয়। ভোরে বা বিকেলে সেচ দেওয়া ভালো।"],
+["🧪","মাটি পরীক্ষা","pH, নাইট্রোজেন, ফসফরাস ও পটাশ জানলে সঠিক সারের মাত্রা ঠিক করা যায়।"]
+];
+const TIPS=["ভোরবেলা সেচ দিলে পানির অপচয় কম হয়। 💧","মাটি পরীক্ষা করে সার দিলে খরচ কমে ও ফলন বাড়ে। 🧪","নিম তেল পোকা দমনে নিরাপদ জৈব উপায়। 🌿","জলাবদ্ধতা এড়াতে মাঠে নিষ্কাশন নালা রাখুন। 🌧️","ফসল পাল্টে চাষ করলে মাটির স্বাস্থ্য ভালো থাকে। 🔄"];
+let ti=0;const tp=()=>{$('#tip').textContent="💡 আজকের পরামর্শ: "+TIPS[ti++%TIPS.length]};tp();setInterval(tp,6000);
+
+function go(t){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+document.querySelectorAll('[data-go]').forEach(c=>c.onclick=()=>go(c.dataset.go));
+$('#tg').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).colorScheme==='dark';r.dataset.theme=d?'light':'dark'};
+
+KB.slice(0,6).forEach(k=>{const d=document.createElement('div');d.className='card';d.innerHTML='<div class="em">'+k[0]+'</div><h3></h3><p></p>';d.querySelector('h3').textContent=k[1];d.querySelector('p').textContent=k[2];$('#crops').append(d)});
+
+async function sampler(){try{const s=await claude.use("sample");return s}catch(e){return null}}
+function err(e){return e&&e.code==='not_granted'?"এআই ব্যবহারের অনুমতি দেওয়া হয়নি।":e&&e.code==='rate_limited'?"অনেক অনুরোধ হয়েছে, একটু পরে আবার চেষ্টা করুন।":"দুঃখিত, এখন উত্তর দেওয়া যাচ্ছে না। আবার চেষ্টা করুন।"}
+
+// AI chat
+const hist=[];
+["ধানের পাতা হলুদ হচ্ছে কেন?","আমন ধানে কখন সার দেব?","আজ আলুর বাজারদর কত?","সরকারি কৃষি প্রণোদনা কী কী?"].forEach(q=>{const b=document.createElement('button');b.className='chip';b.textContent=q;b.onclick=()=>{$('#ci').value=q;send()};$('#aiq').append(b)});
+function addMsg(c,t){const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('#chat').append(d);$('#chat').scrollTop=1e9;return d}
+async function send(){
+const q=$('#ci').value.trim();if(!q)return;$('#ci').value='';addMsg('u',q);
+const bub=addMsg('b','⏳ ভাবছি…');$('#cb').disabled=true;
+const s=await sampler();
+if(!s){bub.textContent="এআই সুবিধা এখন পাওয়া যাচ্ছে না। পাতাটি claude.ai এ খুলুন।";$('#cb').disabled=false;return}
+hist.push({role:'user',content:q});
+const inp=hist.slice(-8).map((m,i)=>i===0&&m.role==='user'?{role:'user',content:SYS+"\n\n"+m.content}:m);
+if(inp[0].role!=='user')inp.shift();
+if(!inp[0].content.startsWith("তুমি"))inp[0]={role:'user',content:SYS+"\n\n"+inp[0].content};
+try{const r=await s(inp,{cache:false,modelTier:'default',onText:({text})=>{bub.textContent=text;$('#chat').scrollTop=1e9}});
+bub.textContent=r.text;hist.push({role:'assistant',content:r.text})}
+catch(e){bub.textContent=err(e);hist.pop()}
+$('#cb').disabled=false}
+$('#cb').onclick=send;$('#ci').onkeydown=e=>{if(e.key==='Enter')send()};
+
+// Weather
+// Quick-search locations. Bengali labels are shown, English names are sent to geocoding API.
+const WEATHER_PLACES = [
+    ["ঢাকা", "Dhaka"],
+    ["রাজশাহী", "Rajshahi"],
+    ["খুলনা", "Khulna"],
+    ["ময়মনসিংহ", "Mymensingh"],
+    ["সিলেট", "Sylhet"],
+    ["বরিশাল", "Barishal"],
+    ["চট্টগ্রাম", "Chittagong"],
+    ["রংপুর", "Rangpur"],
+    ["কলকাতা", "Kolkata"],
+    ["বিশাখাপত্তনম", "Visakhapatnam"],
+    ["দার্জিলিং", "Darjeeling"],
+    ["বৃন্দাবন", "Vrindavan"]
+];
+
+WEATHER_PLACES.forEach(([label, city]) => {
+    const button = document.createElement('button');
+    button.className = 'chip';
+    button.textContent = label;
+    button.onclick = () => {
+        $('#wi').value = city;
+        wx();
+    };
+    $('#wc').append(button);
+});
+
+async function wx() {
+    const city = $('#wi').value.trim();
+    const output = $('#wo');
+    const button = $('#wb');
+
+    if (!city) {
+        output.style.display = 'block';
+        output.textContent = 'দয়া করে এলাকার বা শহরের নাম লিখুন।';
+        $('#wi').focus();
+        return;
+    }
+
+    output.style.display = 'block';
+    output.textContent = '⏳ এলাকার অবস্থান খোঁজা হচ্ছে…';
+    button.disabled = true;
+
+    try {
+        // 1. Find the location using Open-Meteo Geocoding API.
+        const geoURL =
+            `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=10&language=en&format=json`;
+        const geoResponse = await fetch(geoURL);
+
+        if (!geoResponse.ok) {
+            throw new Error(`Location API error (${geoResponse.status})`);
+        }
+
+        const geoData = await geoResponse.json();
+        if (!geoData.results || geoData.results.length === 0) {
+            throw new Error('এলাকা খুঁজে পাওয়া যায়নি। শহরের নাম English-এ লিখে চেষ্টা করুন।');
+        }
+
+        // Prefer a city/town result when available; otherwise use the first match.
+        const place = geoData.results.find(item =>
+            ['city', 'town', 'village', 'municipality'].includes(item.feature_code?.toLowerCase())
+        ) || geoData.results[0];
+
+        output.textContent = `📍 ${place.name}, ${place.country} পাওয়া গেছে। আবহাওয়া আনা হচ্ছে…`;
+
+        // 2. Get current weather and a 4-day forecast.
+        const weatherURL =
+            `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}` +
+            '&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m' +
+            '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
+            '&timezone=auto&forecast_days=4';
+
+        const weatherResponse = await fetch(weatherURL);
+        if (!weatherResponse.ok) {
+            throw new Error(`Weather API error (${weatherResponse.status})`);
+        }
+
+        const weather = await weatherResponse.json();
+        if (!weather.current || !weather.daily || !weather.daily.time) {
+            throw new Error('এই এলাকার আবহাওয়ার তথ্য পাওয়া যায়নি।');
+        }
+
+        const current = weather.current;
+        const daily = weather.daily;
+        const locationName = [place.name, place.admin1, place.country]
+            .filter(Boolean)
+            .join(', ');
+
+        let report = `📍 ${locationName}\n\n`;
+        report += `${wcode(current.weather_code)}\n`;
+        report += `🌡️ তাপমাত্রা: ${current.temperature_2m}°সে\n`;
+        report += `🌡️ অনুভূত তাপমাত্রা: ${current.apparent_temperature}°সে\n`;
+        report += `💧 আর্দ্রতা: ${current.relative_humidity_2m}%\n`;
+        report += `🌬️ বাতাসের গতি: ${current.wind_speed_10m} কিমি/ঘণ্টা\n`;
+        report += `🌧️ বৃষ্টিপাত: ${current.precipitation} মিমি\n\n`;
+        report += '📅 পরবর্তী ৩ দিনের পূর্বাভাস:\n\n';
+
+        for (let i = 1; i < Math.min(4, daily.time.length); i++) {
+            const date = new Date(daily.time[i] + 'T12:00:00');
+            const dateLabel = date.toLocaleDateString('bn-BD', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long'
+            });
+            report += `${dateLabel}\n`;
+            report += `${wcode(daily.weather_code[i])}\n`;
+            report += `সর্বোচ্চ ${daily.temperature_2m_max[i]}°সে | সর্বনিম্ন ${daily.temperature_2m_min[i]}°সে\n`;
+            report += `বৃষ্টির সম্ভাবনা ${daily.precipitation_probability_max[i] ?? 'তথ্য নেই'}%\n\n`;
+        }
+
+        // Simple farming note based on the forecast.
+        const rainChance = daily.precipitation_probability_max || [];
+        const likelyRain = rainChance.slice(0, 3).some(value => value !== null && value >= 60);
+        report += '🌾 কৃষি পরামর্শ: ' + (likelyRain
+            ? 'আগামী কয়েক দিনে বৃষ্টির সম্ভাবনা আছে। জমিতে পানি নিষ্কাশনের ব্যবস্থা রাখুন এবং বৃষ্টির আগে অপ্রয়োজনীয় সেচ বা স্প্রে এড়িয়ে চলুন।'
+            : 'বৃষ্টির সম্ভাবনা তুলনামূলক কম। ফসলের অবস্থা ও মাটির আর্দ্রতা দেখে প্রয়োজনে সেচ দিন।');
+
+        output.textContent = report;
+    } catch (error) {
+        console.error('Weather Error:', error);
+        output.textContent = '⚠️ ' + (error.message || 'আবহাওয়ার তথ্য আনা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।');
+    } finally {
+        button.disabled = false;
+    }
+}
+
+// Search button and Enter key.
+$('#wb').onclick = wx;
+$('#wi').onkeydown = event => {
+    if (event.key === 'Enter') wx();
+};
+
+// Photo
+let img=null;
+$('#pf').onchange=e=>{const f=e.target.files[0];if(!f)return;img=f;const p=$('#pv');p.src=URL.createObjectURL(f);p.hidden=false;$('#pb').disabled=false;$('#po').style.display='none'};
+$('#pb').onclick=async()=>{
+const o=$('#po');o.style.display='block';o.textContent='⏳ ছবি বিশ্লেষণ চলছে…';$('#pb').disabled=true;
+const s=await sampler();if(!s){o.textContent="এআই সুবিধা এখন পাওয়া যাচ্ছে না।";return}
+try{const l=await s.limits();if(!l.images){o.textContent="এই অবস্থায় ছবি বিশ্লেষণ সম্ভব নয়।";return}
+const r=await s(SYS+"\n\nএই ছবিটি ভালো করে দেখো। বাংলায় লেখো: ১) ছবিতে কী আছে (ফসল/পোকা/মাটি/অন্য কিছু) ২) কোনো রোগ, পোকা বা পুষ্টির অভাব থাকলে তার নাম ও লক্ষণ ৩) সমাধান ও প্রতিকার ৪) কতটা নিশ্চিত। অনিশ্চিত হলে স্পষ্ট বলো।",{images:[img],cache:false,onText:({text})=>{o.textContent=text}});o.textContent=r.text}
+catch(e){o.textContent=err(e)}
+$('#pb').disabled=false};
+
+// Search
+function search_old(q){q=q.trim();const g=$('#sres');g.innerHTML='';$('#so').style.display='none';if(!q){$('#sai').style.display='none';return}
+const m=KB.filter(k=>(k[1]+k[2]).includes(q));
+m.forEach(k=>{const d=document.createElement('div');d.className='card';d.innerHTML='<div class="em">'+k[0]+'</div><h3></h3><p></p>';d.querySelector('h3').textContent=k[1];d.querySelector('p').textContent=k[2];g.append(d)});
+if(!m.length){const p=document.createElement('p');p.textContent='সরাসরি কোনো ফলাফল নেই। এআই দিয়ে অনলাইনে খুঁজে দেখুন।';p.style.color='var(--mu)';g.append(p)}
+$('#sai').style.display='inline-block';$('#sai').dataset.q=q}
+$('#sb').onclick=()=>search($('#si').value);$('#si').onkeydown=e=>{if(e.key==='Enter')search($('#si').value)};
+$('#hb').onclick=hs;$('#hq').onkeydown=e=>{if(e.key==='Enter')hs()};
+function hs(){const q=$('#hq').value;go('sr');$('#si').value=q;search(q)}
+$('#sai').onclick=async()=>{
+const q=$('#sai').dataset.q,o=$('#so');o.style.display='block';o.textContent='⏳ খোঁজা হচ্ছে…';
+const s=await sampler();if(!s){o.textContent="এআই সুবিধা এখন পাওয়া যাচ্ছে না।";return}
+try{const r=await s(SYS+"\n\nকৃষকের অনুসন্ধান: "+q+"\nসবচেয়ে সঠিক ও সহজ উত্তর দাও।",{cache:false,onText:({text})=>{o.textContent=text}});o.textContent=r.text}
+catch(e){o.textContent=err(e)}};
+// Crop guide
+const CP=[
+["🌾","ধান","বাংলাদেশের প্রধান খাদ্যশস্য। আউশ, আমন ও বোরো তিন মৌসুমে চাষ হয়।",[
+["⏰ সময়","আউশ: মার্চ-আগস্ট, আমন: জুলাই-নভেম্বর, বোরো: ডিসেম্বর-মে।"],
+["🪴 মাটি","পানি ধরে রাখে এমন দোআঁশ ও এঁটেল দোআঁশ মাটি। pH ৫.৫-৭.৫ ভালো।"],
+["🌱 জাত","বোরো: ব্রি ধান২৮, ২৯, ৮৯। আমন: ব্রি ধান৩৩, ৪৯, ৮৭। লবণ এলাকায়: ব্রি ধান৪৭, ৯৭।"],
+["🧺 বীজ ও বীজতলা","লবণ পানিতে ভাসা বীজ বাদ দিন। ২৪ ঘণ্টা ভিজিয়ে ৩৬-৪৮ ঘণ্টা বস্তায় অঙ্কুরিত করে বীজতলায় ফেলুন। আমনে ২৫-৩০ দিন, বোরোতে ৩৫-৪৫ দিনের চারা রোপণ করুন।"],
+["🚜 জমি তৈরি ও রোপণ","৩-৪ বার চাষ ও মই দিয়ে কাদা করুন। সারি ২০ সেমি, গুছি ১৫-২০ সেমি দূরে, গুছিতে ২-৩টি চারা লাগান।"],
+["🧪 সার (হেক্টর প্রতি)","ইউরিয়া ২৫০-৩০০ কেজি (৩ কিস্তিতে), টিএসপি ৯০-১০০, এমওপি ১০০-১২০, জিপসাম ৬০-৭০ কেজি, গোবর ৫ টন। টিএসপি, এমওপি ও জিপসাম শেষ চাষে দিন।"],
+["💧 সেচ","রোপণের পর ৫-৭ সেমি, কুশি অবস্থায় ২-৩ সেমি পানি রাখুন। থোড় ও ফুল আসার সময় পানির অভাব হতে দেবেন না। কাটার ১৫ দিন আগে পানি বন্ধ করুন। পর্যায়ক্রমে ভেজা-শুকনো (এডব্লিউডি) পদ্ধতিতে পানি বাঁচে।"],
+["🌿 আগাছা","রোপণের ১৫-২০ এবং ৩৫-৪০ দিনে নিড়ানি দিন।"],
+["🐛 রোগ-পোকা","ব্লাস্ট, বাদামি দাগ, পাতা পোড়া, খোলপচা রোগ এবং মাজরা, বাদামি গাছ ফড়িং, পাতা মোড়ানো পোকা দেখা দেয়। সুষম সার, ডালপালা পুঁতে পাখি বসার ব্যবস্থা (পার্চিং), আলোর ফাঁদ ব্যবহার করুন; প্রয়োজনে অনুমোদিত ওষুধ দিন।"],
+["🌾 ফসল তোলা","৮০-৯০% ধান পাকলে কাটুন। গড় ফলন হেক্টরে ৪-৭ টন (জাতভেদে)।"]]],
+["🥔","আলু","রবি মৌসুমের লাভজনক ফসল। শীতল ও শুষ্ক আবহাওয়া ভালো।",[
+["⏰ সময়","মধ্য অক্টোবর থেকে মধ্য ডিসেম্বর। নভেম্বরের প্রথম দুই সপ্তাহ সবচেয়ে ভালো।"],
+["🪴 মাটি","নিষ্কাশন ভালো এমন বেলে দোআঁশ বা দোআঁশ মাটি। pH ৫.৫-৬.৫।"],
+["🌱 জাত","ডায়মন্ট, কার্ডিনাল, অ্যাস্টারিক্স, বারি আলু-৭, ২৫।"],
+["🧺 বীজ আলু","৩০-৪০ গ্রামের গোটা আলু সবচেয়ে ভালো। বড় হলে ২ টুকরো করে কাটা অংশ ছাই মাখিয়ে শুকান। হিমাগারের বীজ ৭-১০ দিন ছায়ায় রেখে অঙ্কুর গজান। হেক্টরে ১.৫-২ টন বীজ লাগে।"],
+["🚜 জমি ও রোপণ","জমি গভীর চাষ দিয়ে ঝুরঝুরে করুন। সারি ৬০ সেমি, আলু ২৫ সেমি দূরে, ৫-৭ সেমি গভীরে বসান।"],
+["🧪 সার (হেক্টর প্রতি)","গোবর ৮-১০ টন, ইউরিয়া ২০০-২৫০, টিএসপি ১৫০-১৮০, এমওপি ২০০-২৫০ কেজি। অর্ধেক ইউরিয়া ও বাকি সব সার শেষ চাষে, বাকি ইউরিয়া ২৫-৩০ দিনে মাটি তোলার সময় দিন।"],
+["💧 সেচ","রোপণের ২৫-৩০ দিনে প্রথম সেচ, এরপর ২৫ দিন পর পর ২-৩ বার। তোলার ১০-১৫ দিন আগে সেচ বন্ধ করুন।"],
+["🌿 পরিচর্যা","৩০-৩৫ দিনে নিড়ানি দিয়ে গাছের গোড়ায় মাটি তুলে দিন।"],
+["🐛 রোগ-পোকা","নাবী ধসা সবচেয়ে ক্ষতিকর। কুয়াশা বা মেঘলা আবহাওয়ায় ৭-১০ দিন অন্তর অনুমোদিত ছত্রাকনাশক দিন। আগাম ধসা, কাণ্ড পচা, জাব পোকা ও কাটুই পোকাও দেখা যায়।"],
+["🥔 ফসল তোলা","৭০-৯০ দিনে পাতা হলুদ হয়ে ঢলে পড়লে তুলুন। ১০ দিন আগে ডগা কেটে দিলে খোসা শক্ত হয়। ফলন হেক্টরে ২৫-৩৫ টন। হিমাগারে ২-৪°সে এ সংরক্ষণ করুন।"]]],
+["🧅","পেঁয়াজ","শীতকালীন মসলা ফসল। দাম ও চাহিদা সবসময় ভালো।",[
+["⏰ সময়","বীজতলায় বীজ বপন সেপ্টেম্বর-অক্টোবর, চারা রোপণ নভেম্বর-ডিসেম্বর, ফসল মার্চ-এপ্রিল।"],
+["🪴 মাটি","জৈব পদার্থ সমৃদ্ধ উর্বর দোআঁশ মাটি। pH ৬-৭। জলাবদ্ধ জমি একেবারে অনুপযোগী।"],
+["🌱 জাত","তাহিরপুরী, বারি পেঁয়াজ-১, ৫, ৬, ফরিদপুরী ভাতি।"],
+["🧺 বীজতলা","উঁচু, ১ মিটার চওড়া বেড তৈরি করে বীজ ফেলুন। হেক্টরে ৮-১০ কেজি বীজ লাগে। ৪৫-৫০ দিনের চারা রোপণ করুন।"],
+["🚜 রোপণ","জমি ভালো করে চাষ দিন। সারি ১৫ সেমি, চারা ১০ সেমি দূরে লাগান।"],
+["🧪 সার (হেক্টর প্রতি)","গোবর ১০ টন, ইউরিয়া ২০০-২৫০, টিএসপি ১৫০-১৭০, এমওপি ১৫০-২০০, জিপসাম ১১০ কেজি। ইউরিয়া ও এমওপি কয়েক কিস্তিতে দিন।"],
+["💧 সেচ","রোপণের পরপরই সেচ, তারপর ১০-১২ দিন পর পর। তোলার ১৫ দিন আগে বন্ধ করুন।"],
+["🌿 আগাছা","২০-২৫ ও ৪০-৪৫ দিনে নিড়ানি দিন।"],
+["🐛 রোগ-পোকা","পার্পল ব্লচ, চারা ধসা, গোড়া পচা এবং থ্রিপস পোকা দেখা যায়। জমিতে পানি জমতে দেবেন না, অনুমোদিত ওষুধ ব্যবহার করুন।"],
+["🧅 তোলা ও সংরক্ষণ","৩-৪ মাসে পাতা হলুদ হয়ে ঢলে পড়লে তুলুন। ৫-৭ দিন ছায়ায় শুকিয়ে বাতাস চলাচল করে এমন মাচায় রাখুন। ফলন হেক্টরে ১৫-২০ টন।"]]],
+["🍅","টমেটো","পুষ্টিকর ও লাভজনক সবজি। শীতকালে ফলন সবচেয়ে ভালো।",[
+["⏰ সময়","শীতকালীন চাষের জন্য বীজ অক্টোবর-নভেম্বর, চারা রোপণ নভেম্বর-ডিসেম্বর। ফসল ফেব্রুয়ারি-এপ্রিল।"],
+["🪴 মাটি","নিষ্কাশন ভালো দোআঁশ মাটি। pH ৬-৭।"],
+["🌱 জাত","বারি টমেটো-১৪, ১৫ এবং ভালো মানের হাইব্রিড। বীজ কেনার আগে স্থানীয় কৃষি অফিসের পরামর্শ নিন।"],
+["🧺 চারা","২৫-৩০ দিনের সুস্থ চারা বিকেলে রোপণ করুন। সারি ৬০ সেমি, গাছ ৪০-৫০ সেমি দূরে।"],
+["🧪 সার (হেক্টর প্রতি)","গোবর ১০-১৫ টন, ইউরিয়া ২০০-২৫০, টিএসপি ১৫০-১৭০, এমওপি ১৫০-২০০ কেজি। ইউরিয়া ও এমওপি ৩-৪ কিস্তিতে ভাগ করে দিন।"],
+["🪵 খুঁটি ও ডাল ছাঁটা","২৫-৩০ দিনে বাঁশের খুঁটি দিয়ে গাছ বেঁধে দিন। বগল কুঁড়ি ভেঙে ১-২টি ডাল রাখুন।"],
+["💧 সেচ","নিয়মিত হালকা সেচ দিন। ফল ধরার সময় অনিয়মিত সেচে ফল ফাটে। জলাবদ্ধতা এড়ান।"],
+["🐛 রোগ-পোকা","ঢলে পড়া (ব্যাকটেরিয়াল উইল্ট), আগাম ও নাবী ধসা, পাতা কোঁকড়ানো ভাইরাস (সাদা মাছি ছড়ায়) এবং ফলছিদ্রকারী পোকা। হলুদ আঠা ফাঁদ ব্যবহার করুন, আক্রান্ত গাছ তুলে ফেলুন, ফসল পর্যায় মানুন।"],
+["🍅 ফসল তোলা","রোপণের ৬০-৭০ দিন পর থেকে ফলে লালচে ভাব এলে তুলুন, ৭-৮ দিন পর পর। ফলন হেক্টরে ৪০-৭০ টন (জাতভেদে)।"]]],
+["🍉","তরমুজ","গ্রীষ্মের জনপ্রিয় ফল। বেলে ও চরের জমিতে ভালো হয়।",[
+["⏰ সময়","বীজ বপন নভেম্বর-ফেব্রুয়ারি (নভেম্বর-জানুয়ারি সবচেয়ে ভালো)। ফসল মার্চ-মে।"],
+["🪴 মাটি","নিষ্কাশন ভালো বেলে দোআঁশ বা পলি দোআঁশ মাটি। pH ৬-৭। পর্যাপ্ত রোদ দরকার।"],
+["🌱 জাত","বারি তরমুজ-১, ২, সুগার বেবি এবং বিভিন্ন হাইব্রিড জাত।"],
+["🕳️ মাদা তৈরি","২×২ মিটার দূরে ৫০ সেমি চওড়া ও গভীর মাদা করুন। বপনের ১০-১২ দিন আগে গোবর ও সার মাটির সঙ্গে মিশিয়ে ভরুন।"],
+["🧺 বীজ বপন","বীজ ১২ ঘণ্টা ভিজিয়ে প্রতি মাদায় ৩-৪টি বপন করুন। চারা বের হলে ১-২টি সবল চারা রাখুন।"],
+["🧪 সার (হেক্টর প্রতি)","গোবর ১০ টন, ইউরিয়া ২০০-২৫০, টিএসপি ১৫০-১৮০, এমওপি ১২০-১৫০ কেজি। ইউরিয়া ও এমওপি ৩ কিস্তিতে দিন।"],
+["💧 সেচ","মাটির আর্দ্রতা দেখে সেচ দিন। ফুল ও ফল ধরার সময় নিয়মিত দিন, ফল পাকার সময় কমিয়ে দিন (এতে মিষ্টি বাড়ে ও ফল ফাটে না)।"],
+["🌿 পরিচর্যা","গাছের গোড়ায় খড় বা মালচ বিছান। প্রতি লতায় ১-২টি ফল রাখুন। মৌমাছি থাকলে পরাগায়ন ভালো হয়।"],
+["🐛 রোগ-পোকা","ডাউনি মিলডিউ, ফুজারিয়াম উইল্ট, ফলের মাছি পোকা, লাল কুমড়া বিটল। রোগমুক্ত বীজ ব্যবহার করুন, ফসল পর্যায় মানুন।"],
+["🍉 ফসল তোলা","ফুল ফোটার ৩৫-৪৫ দিনে। ফলের কাছের আঁকশি শুকালে, নিচের অংশ হলুদাভ হলে এবং টোকা দিলে ফাঁপা শব্দ হলে তুলুন। ফলন হেক্টরে ২০-৪০ টন।"]]]
+];
+const cg=$('#cg'),cd=$('#cd');
+CP.forEach((c,i)=>{const d=document.createElement('div');d.className='card';d.innerHTML='<div class="em">'+c[0]+'</div><h3></h3><p></p>';d.querySelector('h3').textContent=c[1];d.querySelector('p').textContent=c[2];d.onclick=()=>showC(i);cg.append(d)});
+function showC(i){const c=CP[i];cg.style.display='none';cd.style.display='block';cd.innerHTML='';
+const b=document.createElement('button');b.className='chip';b.textContent='← সব ফসল';b.onclick=()=>{cd.style.display='none';cg.style.display='';window.scrollTo({top:0,behavior:'smooth'})};cd.append(b);
+const h=document.createElement('h2');h.textContent=c[0]+' '+c[1]+' চাষের পদ্ধতি';cd.append(h);
+const p=document.createElement('p');p.style.color='var(--mu)';p.textContent=c[2];cd.append(p);
+c[3].forEach(f=>{const d=document.createElement('div');d.className='fld';const t=document.createElement('b');t.textContent=f[0];const v=document.createElement('div');v.textContent=f[1];d.append(t,v);cd.append(d)});
+const n=document.createElement('div');n.className='note';n.textContent='সারের মাত্রা ও সময় জাত, মাটি ও এলাকাভেদে বদলায়। মাটি পরীক্ষা করে স্থানীয় কৃষি অফিসের পরামর্শ মেনে চলুন।';cd.append(n);
+window.scrollTo({top:0,behavior:'smooth'})}
+// Smart search
+const n=s=>s.normalize('NFC').toLowerCase();
+const STOP=new Set(['চাষ','চাষের','চাষাবাদ','চাষাবাদের','উপায়','উপায়ে','পদ্ধতি','পদ্ধতিতে','কিভাবে','কীভাবে','করব','করবো','করার','নিয়ম','সম্পর্কে','তথ্য','জানতে','চাই','কি','কী','এর','এবং','ও','আমি','আমার','কিছু','বলো','বলুন','দাও','দিন','লিখে','কর','করি','করে','জন্য','কখন','কোন','কোনটা'].map(n));
+const AL={0:['ধান','dhan','rice','paddy'],1:['আলু','alu','potato'],2:['পেঁয়াজ','পেয়াজ','পিঁয়াজ','পিয়াজ','piaz','onion'],3:['টমেটো','টমাটো','tomato'],4:['তরমুজ','tormuj','watermelon']};
+const SUF=['গুলোর','গুলো','ের','টির','টি','র','কে','তে','ে'].map(n);
+const forms=t=>{const s=[t];for(const x of SUF){if(t.endsWith(x)&&t.length-x.length>=2){s.push(t.slice(0,-x.length));break}}return s};
+const has=(hay,t)=>forms(t).some(f=>hay.includes(f));
+function guideBox(i,topic){
+const c=CP[i],w=document.createElement('div');w.style.gridColumn='1/-1';
+const h=document.createElement('h2');h.textContent=c[0]+' '+c[1]+' চাষের পদ্ধতি';
+const p=document.createElement('p');p.style.color='var(--mu)';p.textContent=c[2];w.append(h,p);const src=document.createElement('div');src.className='note';src.textContent='📚 “ফসল চাষের পদ্ধতি” পাতা থেকে পাওয়া তথ্য';const ob=document.createElement('button');ob.className='chip';ob.textContent='পুরো পাতায় দেখুন →';ob.onclick=()=>{go('cp');showC(i)};w.append(src,ob);
+const fs=c[3].map(f=>({f,h:topic.some(t=>has(n(f[0]+f[1]),t))}));fs.sort((a,b)=>b.h-a.h);
+fs.forEach(x=>{const d=document.createElement('div');d.className='fld';if(x.h)d.style.borderLeftColor='var(--ac)';const t=document.createElement('b');t.textContent=x.f[0];const v=document.createElement('div');v.textContent=x.f[1];d.append(t,v);w.append(d)});
+return w}
+function search(q){
+q=q.trim();const g=$('#sres');g.innerHTML='';$('#so').style.display='none';
+if(!q){$('#sai').style.display='none';return}
+const nq=n(q),base=nq.split(/[\s,.?!।]+/).filter(t=>t.length>=2);
+let toks=base.filter(t=>!STOP.has(t));if(!toks.length)toks=base;
+const crops=Object.keys(AL).map(Number).filter(i=>AL[i].some(a=>nq.includes(n(a))));
+const al=crops.flatMap(i=>AL[i].map(n));
+const topic=toks.filter(t=>!al.some(a=>t.includes(a)));
+crops.forEach(i=>g.append(guideBox(i,topic)));
+const skip=crops.map(i=>CP[i][1]);
+const sc=KB.filter(k=>!skip.includes(k[1])).map(k=>{const hay=n(k[1]+k[2]);return [k,toks.filter(t=>has(hay,t)).length]}).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+(crops.length?[]:sc).forEach(([k])=>{const d=document.createElement('div');d.className='card';d.innerHTML='<div class="em">'+k[0]+'</div><h3></h3><p></p>';d.querySelector('h3').textContent=k[1];d.querySelector('p').textContent=k[2];g.append(d)});
+$('#sai').style.display='inline-block';$('#sai').dataset.q=q;
+if(!crops.length&&!sc.length){const p=document.createElement('p');p.style.cssText='color:var(--mu);grid-column:1/-1';p.textContent='আমাদের তথ্যভান্ডারে সরাসরি উত্তর নেই, এআই দিয়ে খোঁজা হচ্ছে…';g.append(p);$('#sai').click()}
+}
+const WC={0:"☀️ পরিষ্কার আকাশ",1:"🌤️ প্রায় পরিষ্কার",2:"⛅ আংশিক মেঘলা",3:"☁️ মেঘলা",45:"🌫️ কুয়াশা",48:"🌫️ ঘন কুয়াশা",51:"🌦️ গুঁড়িগুঁড়ি বৃষ্টি",53:"🌦️ গুঁড়িগুঁড়ি বৃষ্টি",55:"🌧️ ঝিরিঝিরি বৃষ্টি",61:"🌧️ হালকা বৃষ্টি",63:"🌧️ মাঝারি বৃষ্টি",65:"🌧️ ভারী বৃষ্টি",80:"🌦️ বৃষ্টির ঝাপটা",81:"🌧️ ভারী ঝাপটা",82:"⛈️ প্রবল বৃষ্টি",95:"⛈️ বজ্রসহ বৃষ্টি",96:"⛈️ শিলাবৃষ্টি",99:"⛈️ শিলাসহ বজ্রঝড়"};
+const wcode=c=>WC[c]||"🌡️ আবহাওয়া";
+
+function liveWx(){
+  const o=$('#wo');o.style.display='block';
+  if(!navigator.geolocation){o.textContent='আপনার ব্রাউজারে লোকেশন সুবিধা নেই।';return}
+  o.textContent='📍 লোকেশন নেওয়া হচ্ছে… অনুমতি দিন।';
+  navigator.geolocation.getCurrentPosition(async p=>{
+    const la=p.coords.latitude,lo=p.coords.longitude;
+    o.textContent='⏳ আবহাওয়া আনা হচ্ছে…';
+    try{
+      const [w,g]=await Promise.all([
+        fetch('https://api.open-meteo.com/v1/forecast?latitude='+la+'&longitude='+lo+
+          '&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m'+
+          '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'+
+          '&timezone=auto&forecast_days=4').then(r=>r.json()),
+        fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+la+'&longitude='+lo+'&localityLanguage=bn')
+          .then(r=>r.json()).catch(()=>({}))
+      ]);
+      const c=w.current,d=w.daily;
+      const place=[g.locality||g.city,g.principalSubdivision].filter(Boolean).join(', ')||'আপনার এলাকা';
+      let t='📍 '+place+'\n\n'+wcode(c.weather_code)+'\n'+
+        '🌡️ তাপমাত্রা: '+c.temperature_2m+'°সে (অনুভূত '+c.apparent_temperature+'°সে)\n'+
+        '💧 আর্দ্রতা: '+c.relative_humidity_2m+'%\n'+
+        '🌬️ বাতাস: '+c.wind_speed_10m+' কিমি/ঘণ্টা\n'+
+        '🌧️ বৃষ্টি (এখন): '+c.precipitation+' মিমি\n\n📅 পরবর্তী ৩ দিন:\n';
+      for(let i=1;i<4;i++){
+        t+=new Date(d.time[i]).toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long'})+': '+
+          wcode(d.weather_code[i])+', '+d.temperature_2m_min[i]+'–'+d.temperature_2m_max[i]+'°সে, বৃষ্টির সম্ভাবনা '+
+          d.precipitation_probability_max[i]+'%\n';
+      }
+      const rain=d.precipitation_probability_max.slice(0,3).some(x=>x>=60);
+      t+='\n🌾 পরামর্শ: '+(rain?'আগামী ২-৩ দিনে বৃষ্টির সম্ভাবনা বেশি। সেচ ও স্প্রে পিছিয়ে দিন, ফসল কাটা থাকলে আগেই তুলে নিন।':'বৃষ্টির সম্ভাবনা কম। প্রয়োজনে সেচ ও স্প্রের কাজ করতে পারেন।');
+      o.textContent=t;
+    }catch(e){o.textContent='আবহাওয়া আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।'}
+  },e=>{
+    o.textContent=e.code===1?'লোকেশনের অনুমতি দেওয়া হয়নি। ব্রাউজারের সেটিংসে অনুমতি দিন, অথবা উপরে জেলার নাম লিখে খুঁজুন।':'আপনার লোকেশন পাওয়া যায়নি। আবার চেষ্টা করুন।';
+  },{enableHighAccuracy:false,timeout:15000,maximumAge:600000});
+}
+$('#lb').onclick=liveWx;
+</script>
+
+</body>
+</html>
 
